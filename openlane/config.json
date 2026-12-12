@@ -1,0 +1,29 @@
+{
+  "DESIGN_NAME": "guardrail_v2_top",
+  "VERILOG_FILES": [
+    "dir::../SDK/rtl/02_clock_gate_tmr_ecc.v",
+    "dir::../SDK/rtl/03_cell_fep.v",
+    "dir::../SDK/rtl/04_colony_unit.v",
+    "dir::../SDK/rtl/05_colony_array_32.v",
+    "dir::../SDK/rtl/06_sha256_blackbox.v",
+    "dir::../SDK/rtl/07_io_spi_pwm_qspi.v",
+    "dir::../SDK/rtl/08_canfd_framer.v",
+    "dir::../SDK/rtl/09_guardrail_v2_top.v",
+    "dir::../SDK/rtl/11_i3c_sensor_scanner.v",
+    "dir::../SDK/rtl/12_watchdog_bist.v"
+  ],
+  "VERILOG_INCLUDE_DIRS": [
+    "dir::../SDK/rtl"
+  ],
+  "CLOCK_PORT": "clk_sys",
+  "CLOCK_PERIOD": 10.0,
+  "pdk::sky130A": {
+    "FP_CORE_UTIL": 35,
+    "PL_TARGET_DENSITY_PCT": 40
+  },
+  "pdk::gf180mcuD": {
+    "CLOCK_PERIOD": 20.0,
+    "FP_CORE_UTIL": 30,
+    "PL_TARGET_DENSITY_PCT": 35
+  }
+}

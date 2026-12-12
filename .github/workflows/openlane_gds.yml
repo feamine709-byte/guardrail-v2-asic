@@ -1,0 +1,42 @@
+name: OpenLane 2 RTL-to-GDSII
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  openlane2-gds:
+    runs-on: ubuntu-latest
+    container:
+      image: efabless/openlane2:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Enable sky130A PDK via volare
+        run: |
+          volare enable --pdk sky130A
+
+      - name: Run OpenLane 2 RTL-to-GDSII Flow
+        run: |
+          openlane --pdk sky130A --run-tag ci_run openlane/config.json
+
+      - name: Collect GDS, Synthesis, Timing, and Power Reports
+        if: always()
+        run: |
+          mkdir -p artifacts/gds artifacts/reports
+          find openlane/runs/ci_run -name "*.gds" -exec cp {} artifacts/gds/ \;
+          find openlane/runs/ci_run -path "*yosys-synthesis*" -name "*.rpt" -exec cp {} artifacts/reports/ \;
+          find openlane/runs/ci_run -path "*yosys-synthesis*" -name "*.stat" -exec cp {} artifacts/reports/ \;
+          find openlane/runs/ci_run -path "*openroad-stapostpnr*" -name "*.rpt" -exec cp {} artifacts/reports/ \;
+          find openlane/runs/ci_run -path "*metrics.json" -exec cp {} artifacts/reports/ \;
+
+      - name: Upload GDS and Reports Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guardrail_v2_top-sky130A-gds-and-reports
+          path: artifacts/
+          if-no-files-found: warn
