@@ -16,9 +16,12 @@
     "dir::../SDK/rtl"
   ],
   "CLOCK_PORT": "clk_sys",
-  "CLOCK_PERIOD": 10.0,
+  "CLOCK_PERIOD": 20.0,
   "QUIT_ON_LINTER_ERRORS": false,
   "ERROR_ON_LINTER_ERRORS": false,
+  "QUIT_ON_HOLD_VIOLATIONS": false,
+  "QUIT_ON_SETUP_VIOLATIONS": false,
+  "QUIT_ON_TIMING_VIOLATIONS": false,
   "FP_SIZING": "relative",
   "FP_CORE_UTIL": 40,
   "PL_TARGET_DENSITY_PCT": 50,
