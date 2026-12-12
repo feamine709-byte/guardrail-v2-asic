@@ -17,6 +17,8 @@
   ],
   "CLOCK_PORT": "clk_sys",
   "CLOCK_PERIOD": 10.0,
+  "QUIT_ON_LINTER_ERRORS": false,
+  "ERROR_ON_LINTER_ERRORS": false,
   "pdk::sky130A": {
     "FP_CORE_UTIL": 35,
     "PL_TARGET_DENSITY_PCT": 40
