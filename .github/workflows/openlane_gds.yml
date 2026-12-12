@@ -23,7 +23,7 @@ jobs:
             -v "${{ github.workspace }}:/foss/designs/sdk" \
             -w /foss/designs/sdk \
             hpretl/iic-osic-tools:latest --skip \
-            bash -c "librelane --pdk sky130A --pdk-root /foss/pdks --run-tag ci_run openlane/config.json || python3 -m librelane --pdk sky130A --pdk-root /foss/pdks --run-tag ci_run openlane/config.json"
+            bash -c "librelane --pdk-root /foss/pdks --run-tag ci_run openlane/config.json || python3 -m librelane --pdk-root /foss/pdks --run-tag ci_run openlane/config.json"
 
       - name: Collect GDS, Synthesis, Timing, and Power Reports
         if: always()
