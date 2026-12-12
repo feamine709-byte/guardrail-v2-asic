@@ -19,22 +19,7 @@
   "CLOCK_PERIOD": 10.0,
   "QUIT_ON_LINTER_ERRORS": false,
   "ERROR_ON_LINTER_ERRORS": false,
-  "FP_SIZING": "absolute",
-  "DIE_AREA": [0.0, 0.0, 2600.0, 2600.0],
-  "CORE_AREA": [20.0, 20.0, 2580.0, 2580.0],
-  "PL_TARGET_DENSITY_PCT": 55,
-  "GRT_ALLOW_CONGESTION": true,
-  "pdk::ihp-sg13g2": {
-    "FP_CORE_UTIL": 45,
-    "PL_TARGET_DENSITY_PCT": 55
-  },
-  "pdk::sky130A": {
-    "FP_CORE_UTIL": 45,
-    "PL_TARGET_DENSITY_PCT": 55
-  },
-  "pdk::gf180mcuD": {
-    "CLOCK_PERIOD": 20.0,
-    "FP_CORE_UTIL": 40,
-    "PL_TARGET_DENSITY_PCT": 50
-  }
+  "FP_SIZING": "relative",
+  "FP_CORE_UTIL": 40,
+  "PL_TARGET_DENSITY_PCT": 50
 }
