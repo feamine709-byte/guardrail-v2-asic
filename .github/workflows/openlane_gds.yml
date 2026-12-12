@@ -19,7 +19,7 @@ jobs:
 
       - name: Run OpenLane 2 RTL-to-GDSII Flow
         run: |
-          docker run --rm \
+          docker run --rm --user root \
             -v "${{ github.workspace }}:/foss/designs/sdk" \
             -w /foss/designs/sdk \
             hpretl/iic-osic-tools:latest --skip \
