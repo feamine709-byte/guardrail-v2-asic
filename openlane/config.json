@@ -19,6 +19,10 @@
   "CLOCK_PERIOD": 10.0,
   "QUIT_ON_LINTER_ERRORS": false,
   "ERROR_ON_LINTER_ERRORS": false,
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [0, 0, 2400, 2400],
+  "CORE_AREA": [20, 20, 2380, 2380],
+  "PL_TARGET_DENSITY_PCT": 65,
   "pdk::sky130A": {
     "FP_CORE_UTIL": 35,
     "PL_TARGET_DENSITY_PCT": 40
