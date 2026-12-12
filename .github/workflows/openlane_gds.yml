@@ -22,7 +22,7 @@ jobs:
           docker run --rm \
             -v "${{ github.workspace }}:/foss/designs/sdk" \
             -w /foss/designs/sdk \
-            hpretl/iic-osic-tools:latest \
+            hpretl/iic-osic-tools:latest --skip \
             bash -c "openlane --pdk sky130A --run-tag ci_run openlane/config.json"
 
       - name: Collect GDS, Synthesis, Timing, and Power Reports
